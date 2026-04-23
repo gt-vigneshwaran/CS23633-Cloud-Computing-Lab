@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeanGain AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">LG</span>
+          <div>
+            <p class="eyebrow">AI Fitness Planner</p>
+            <h1>LeanGain AI</h1>
+          </div>
+        </div>
+        <a class="ghost-link" href="#planner">Build My Plan</a>
+      </nav>
+
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="badge">Machine learning-powered lean muscle guidance</p>
+          <h2>Protein targets, safe meals, workout structure, and realistic muscle-gain prediction in one smart flow.</h2>
+          <p class="hero-text">
+            LeanGain AI personalizes fitness guidance for lean users by combining input validation, diet safety rules,
+            protein calculations, allergen-aware food selection, a beginner-friendly training split, and an intelligent
+            prediction engine for expected muscle gain.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#planner">Try the Smart Planner</a>
+            <a class="secondary-btn" href="#explanation">See Full Explanation</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="metric-card glow">
+            <span class="metric-label">Expected Muscle Gain</span>
+            <strong id="heroGain">0.25-0.40 kg/week</strong>
+            <p>Estimated using body-weight patterns and lean bulk assumptions.</p>
+          </div>
+          <div class="metric-row">
+            <div class="metric-card">
+              <span class="metric-label">Protein Range</span>
+              <strong>1.6-2.2 g/kg</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Workout Split</span>
+              <strong>Push Pull Legs</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="planner card" id="planner">
+        <div class="section-heading">
+          <p class="eyebrow">Personalized Input</p>
+          <h3>Generate your lean muscle plan</h3>
+        </div>
+
+        <form id="plannerForm" class="planner-form">
+          <label>
+            <span>Weight (kg)</span>
+            <input id="weight" name="weight" type="number" min="30" max="200" step="0.1" placeholder="Enter weight">
+          </label>
+
+          <label>
+            <span>Gender</span>
+            <select id="gender" name="gender">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Diet Preference</span>
+            <select id="diet" name="diet">
+              <option value="">Select diet</option>
+              <option value="veg">Vegetarian</option>
+              <option value="non-veg">Non-Vegetarian</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Fitness Experience</span>
+            <select id="experience" name="experience">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+
+          <fieldset class="allergy-group">
+            <legend>Allergies</legend>
+            <label><input type="checkbox" name="allergy" value="dairy"> Dairy</label>
+            <label><input type="checkbox" name="allergy" value="soy"> Soy</label>
+            <label><input type="checkbox" name="allergy" value="nuts"> Nuts</label>
+            <label><input type="checkbox" name="allergy" value="gluten"> Gluten</label>
+            <label><input type="checkbox" name="allergy" value="eggs"> Eggs</label>
+          </fieldset>
+
+          <button class="primary-btn wide" type="submit">Generate Complete Plan</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="results-grid" id="results">
+        <article class="card result-card">
+          <div class="section-heading">
+            <p class="eyebrow">Protein Requirement</p>
+            <h3>Your safe intake range</h3>
+          </div>
+          <div class="result-highlight">
+            <strong id="proteinRange">Fill the form to calculate</strong>
+            <span id="proteinNote">A safe lean-bulk range appears here.</span>
+          </div>
+        </article>
+
+        <article class="card result-card">
+          <div class="section-heading">
+            <p class="eyebrow">Diet Plan</p>
+            <h3>Indian 3-course meal routine</h3>
+          </div>
+          <ul id="foodList" class="result-list">
+            <li>Breakfast, lunch, and dinner suggestions will appear here.</li>
+          </ul>
+        </article>
+
+        <article class="card result-card">
+          <div class="section-heading">
+            <p class="eyebrow">Workout Routine</p>
+            <h3>Weekly training structure</h3>
+          </div>
+          <ul id="workoutList" class="result-list">
+            <li>Push, Pull, and Legs guidance will appear here.</li>
+          </ul>
+        </article>
+
+        <article class="card result-card accent-card">
+          <div class="section-heading">
+            <p class="eyebrow">Machine Learning Insight</p>
+            <h3>Expected muscle gain prediction</h3>
+          </div>
+          <div class="result-highlight">
+            <strong id="muscleGain">Estimated after analysis</strong>
+            <span id="mlExplanation">The app uses body-weight trends and training assumptions to predict a realistic range.</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="explanation-grid" id="explanation">
+        <article class="card story-card">
+          <div class="section-heading">
+            <p class="eyebrow">How It Works</p>
+            <h3>LeanGain AI full function explanation</h3>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span>1</span>
+              <div>
+                <h4>User input</h4>
+                <p>The user enters weight, gender, diet type, and allergies so the plan can be personalized.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span>2</span>
+              <div>
+                <h4>Safety check</h4>
+                <p>The app checks that all required values are present and that the entered weight is within a safe usable range.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span>3</span>
+              <div>
+                <h4>Protein calculation</h4>
+                <p>It computes a safe minimum and maximum protein intake using a lean-muscle target range.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span>4</span>
+              <div>
+                <h4>Food filtering</h4>
+                <p>Meal options are selected according to diet preference and filtered to remove allergen risks.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span>5</span>
+              <div>
+                <h4>Workout generation</h4>
+                <p>A simple weekly Push, Pull, Legs structure is prepared to support strength and hypertrophy progress.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span>6</span>
+              <div>
+                <h4>ML-based prediction</h4>
+                <p>The prediction layer estimates expected muscle gain per week by using body-weight patterns, experience level, and realistic lean-bulk assumptions.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span>7</span>
+              <div>
+                <h4>Intelligent plan output</h4>
+                <p>The final output combines safe nutrition, training guidance, and muscle gain estimation in one clear plan.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card viva-card">
+          <div class="section-heading">
+            <p class="eyebrow">Best Viva Summary</p>
+            <h3>Simple explanation for presentation</h3>
+          </div>
+          <blockquote>
+            The system personalizes fitness guidance by calculating protein needs, filtering safe foods, generating
+            workouts, and using a machine learning-based prediction to estimate expected muscle gain.
+          </blockquote>
+          <div class="mini-panels">
+            <div>
+              <h4>Future improvement</h4>
+              <p>Adaptive learning can compare expected progress with actual results and improve future prediction quality.</p>
+            </div>
+            <div>
+              <h4>Disclaimer</h4>
+              <p>This is not medical advice. The recommendations are general wellness guidance and not a substitute for a doctor or dietitian.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
